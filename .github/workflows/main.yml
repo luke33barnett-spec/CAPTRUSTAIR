@@ -19,7 +19,11 @@ jobs:
           python-version: 3.11
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4 pandas
+        run: pip install requests beautifulsoup4 pandas feedparser groq
 
       - name: Run script
         run: python is_this_it.py
+        env: 
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}  
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}   
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
