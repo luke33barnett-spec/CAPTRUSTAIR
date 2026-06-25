@@ -469,34 +469,29 @@ with open("advisor_report.txt", "w") as f:
 
 print("✅ Report saved as advisor_report.txt")
 
-from google.colab import userdata
+import os
 import smtplib
 from email.mime.text import MIMEText
-from email.utils import formatdate # Import for Date header
+from email.utils import formatdate
 
 def send_email(recipient_email, subject, body):
-    sender_email = userdata.get('SENDER_EMAIL') # Your email address
-    app_password = userdata.get('EMAIL_APP_PASSWORD') # Your app password
+    sender_email = os.environ["EMAIL_USER"]
+    app_password = os.environ["EMAIL_PASS"]
 
-    if not sender_email or not app_password:
-        print("Error: SENDER_EMAIL or EMAIL_APP_PASSWORD secrets not found. Please set them up in Colab Secrets.")
-        return
-
-    # Create the email message
-    # Explicitly set subtype as 'plain' and charset as 'utf-8'
     msg = MIMEText(body, 'plain', 'utf-8')
     msg['Subject'] = subject
     msg['From'] = sender_email
     msg['To'] = recipient_email
-    msg['Date'] = formatdate(localtime=True) # Add a Date header
-    msg['MIME-Version'] = '1.0' # Explicitly set MIME-Version
+    msg['Date'] = formatdate(localtime=True)
+    msg['MIME-Version'] = '1.0'
 
     try:
-        # Connect to Gmail's SMTP server
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
             smtp.login(sender_email, app_password)
             smtp.send_message(msg)
+
         print(f"✅ Email sent successfully to {recipient_email}!")
+
     except Exception as e:
         print(f"❌ Failed to send email: {e}")
 
@@ -505,3 +500,5 @@ recipient_email = 'luke.barnett@captrust.com'
 email_subject = 'Advisor Intelligence Report'
 
 send_email(recipient_email, email_subject, report)
+
+print("✅ Script completed successfully")
