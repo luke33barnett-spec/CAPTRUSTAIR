@@ -1,8 +1,9 @@
-name: Run Daily Script
+name: Run Daily Script V2
 
 on:
   schedule:
-    - cron: "0 12 * * *"  # runs at 8 AM EST
+    - cron: "0 12 * * *"  
+    - cron: "30 12 * * *"
   workflow_dispatch:
 
 jobs:
