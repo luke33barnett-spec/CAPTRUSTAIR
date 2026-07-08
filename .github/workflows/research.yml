@@ -16,7 +16,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests pandas groq
+          pip install requests pandas feedparser groq beautifulsoup4
 
       - name: Run script
         run: python sector_research.py
