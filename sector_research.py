@@ -260,20 +260,34 @@ SECTOR_DEFINITIONS = {
     "Real Estate": ["REIT", "property", "commercial real estate", "residential", "leasing"]
 }
 
-GUARDIAN_API_KEY = userdata.get('GUARDIAN_API_KEY') # Add this to your Colab Secrets
+import os
+
+GUARDIAN_API_KEY = os.environ["GUARDIAN_API_KEY"]
 
 import requests
 
 def fetch_guardian_news(query):
-    url = f"https://content.guardianapis.com/search?q={query}&api-key={GUARDIAN_API_KEY}&show-fields=headline,trailText"
+    url = (
+        f"https://content.guardianapis.com/search"
+        f"?q={query}"
+        f"&api-key={GUARDIAN_API_KEY}"
+        f"&show-fields=headline,trailText"
+    )
+
     response = requests.get(url)
+
     if response.status_code == 200:
         data = response.json()
-        return [{
-            "title": item['fields']['headline'],
-            "summary": item['fields'].get('trailText', ''),
-            "link": item['webUrl']
-        } for item in data['response']['results']]
+
+        return [
+            {
+                "title": item["fields"]["headline"],
+                "summary": item["fields"].get("trailText", ""),
+                "link": item["webUrl"]
+            }
+            for item in data["response"]["results"]
+        ]
+
     return []
 
 """### Sector-Specific Analysis Logic
