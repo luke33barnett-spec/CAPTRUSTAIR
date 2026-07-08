@@ -19,7 +19,7 @@ jobs:
           pip install requests pandas feedparser groq beautifulsoup4
 
       - name: Run script
-        run: python sector_research.py
+        run: python sector_research.ipynb
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
