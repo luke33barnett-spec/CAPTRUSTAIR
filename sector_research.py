@@ -373,7 +373,7 @@ for article in top_articles:
     print("Processing:", article["title"])
 
     try:
-    analysis = analyze_sector_article(article, selected_sector)
+        analysis = analyze_sector_article(article, selected_sector)
     except Exception as e:
         print(f"⚠️ Groq failed: {e}, using fallback")
         analysis = basic_analysis(article)
@@ -382,7 +382,8 @@ for article in top_articles:
         {
             "title": article["title"],
             "analysis": analysis
-        })
+        }
+    )
 
 print("✅ Done")
 
