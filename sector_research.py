@@ -373,7 +373,7 @@ for article in top_articles:
     print("Processing:", article["title"])
 
     try:
-        analysis = analyze_article(article)
+    analysis = analyze_sector_article(article, selected_sector)
     except Exception as e:
         print(f"⚠️ Groq failed: {e}, using fallback")
         analysis = basic_analysis(article)
@@ -400,6 +400,10 @@ for a in top_sector_articles:
     try:
         raw_res = analyze_sector_article(a, selected_sector)
         res = json.loads(raw_res)
+
+        print("DEBUG ARTICLE:", a["title"])
+        print("DEBUG TYPE:", type(res))
+        print("DEBUG HEADLINES:", res.get("sector_headlines", []))
 
         report_data["headlines"].extend(res.get("sector_headlines", []))
         report_data["themes"].extend(res.get("industry_themes", []))
@@ -448,8 +452,7 @@ report += "\n## 💬 Advisor Q&A (Macro & Major Holdings)\n"
 for q in report_data["questions"][:12]:
     report += f"- **Q**: {q['question']}\n  **A**: {q['answer']}\n\n"
 
-from IPython.display import Markdown
-display(Markdown(report))
+print(report)
 
 with open("advisor_report.txt", "w") as f:
     f.write(report)
