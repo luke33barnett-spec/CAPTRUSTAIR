@@ -402,6 +402,16 @@ for a in top_sector_articles:
         raw_res = analyze_sector_article(a, selected_sector)
         res = json.loads(raw_res)
 
+        # Add hottest stocks without duplicates
+        for stock in res.get("hottest_sector_stocks", []):
+            ticker = stock.get("ticker", "").upper()
+
+            if ticker and ticker not in report_data["stocks"]:
+                report_data["stocks"][ticker] = {
+                    "name": stock.get("name", ""),
+                    "reason": stock.get("reason", "")
+                }
+
         print("DEBUG ARTICLE:", a["title"])
         print("DEBUG TYPE:", type(res))
         print("DEBUG HEADLINES:", res.get("sector_headlines", []))
@@ -425,8 +435,11 @@ for a in top_sector_articles:
 report = f"# {selected_sector} Sector Research Report\n\n"
 
 report += "## 📈 Hottest Stocks / ETFs to Watch\n"
-for stock, reason in report_data["stocks"].items():
-    report += f"- **{stock}**: {reason}\n"
+for ticker, data in report_data["stocks"].items():
+    report += (
+        f"- **{data['name']} ({ticker})**: "
+        f"{data['reason']}\n"
+    )
 
 report += "\n## 📰 Top Sector Headlines\n"
 for h in report_data["headlines"][:5]:
