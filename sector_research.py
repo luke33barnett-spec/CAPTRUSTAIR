@@ -426,9 +426,13 @@ for a in top_sector_articles:
             report_data["sentiment"].append(res["market_sentiment"])
 
         for s in res.get("hottest_sector_stocks", []):
-            key = f"{s['name']} ({s['ticker']})"
+            key = s["ticker"].upper()
+
             if key not in report_data["stocks"]:
-                report_data["stocks"][key] = s['reason']
+                report_data["stocks"][key] = {
+                    "name": s["name"],
+                    "reason": s["reason"]
+                }
     except Exception as e:
         print(f"Error processing {a['title']}: {e}")
 
