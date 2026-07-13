@@ -62,7 +62,7 @@ PORTFOLIO_HOLDINGS = {
 SECTOR_KEYWORDS = {
     "Tech": ["tech", "technology", "semiconductor", "software", "hardware", "AI", "artificial intelligence", "cloud computing", "data center"],
     "Financials": ["financials", "bank", "banking", "interest rates", "credit", "mortgage", "insurance"],
-    "Energy": ["energy", "oil", "gas", "petroleum", "renewable energy"],
+    "Energy": ["energy", "", "gas", "petroleum", "renewable energy"],
     "Health Care": ["health care", "pharma", "pharmaceutical", "biotech", "medical"],
     "Consumer": ["consumer", "retail", "e-commerce", "spending", "grocery"]
 }
@@ -297,7 +297,7 @@ This cell handles the interactive selection and triggers the new analysis pipeli
 import json
 
 # @title Sector Research Input
-user_input = "oil" # @param {type:"string"}
+user_input = "Finance" # @param {type:"string"}
 
 # Map common shorthand/aliases to the formal sector keys
 SECTOR_ALIASES = {
