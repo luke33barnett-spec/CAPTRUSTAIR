@@ -454,30 +454,22 @@ for ticker, data in report_data["stocks"].items():
     </div>
     """
 
-headlines_html = ""
+headlines_html += f"""
+<li style="margin-bottom:20px;">
 
-for h in report_data["headlines"][:5]:
-    headline = h.get("headline", "No headline")
-    url = h.get("url", "#")
-    relevance = h.get("relevance", "")
+    <div style="font-weight:bold; font-size:16px;">
+        {url}           target="_blank"
+           class="headline-link">
+           {headline}
+        </a>
+    </div>
 
-    headlines_html += f"""
-    <li style="margin-bottom:20px;">
+    <div style="margin-top:5px; color:#666;">
+        {relevance}
+    </div>
 
-        <div style="font-weight:bold; font-size:16px;">
-            {headline}
-        </div>
-
-        <div style="margin-top:3px;">
-            {url}blank"
-               class="headline-link">
-
-        <div style="margin-top:5px; color:#666;">
-            {relevance}
-        </div>
-
-    </li>
-    """
+</li>
+"""
 
 risks_html = ""
 
