@@ -459,24 +459,14 @@ headlines_html = ""
 for h in report_data["headlines"][:5]:
     headline = h.get("headline", "No headline")
     url = h.get("url", "#")
-    relevance = h.get("relevance", "")
 
     headlines_html += f"""
-    <li style="margin-bottom:20px;">
+    <li style="margin-bottom:15px;">
 
-        <div style="font-weight:bold; font-size:16px;">
+        {url}           target="_blank"
+           class="headline-link">
             {headline}
-        </div>
-
-        <div style="margin-top:3px;">
-            {url}
-                Read Article →
-            </a>
-        </div>
-
-        <div style="margin-top:5px; color:#666;">
-            {relevance}
-        </div>
+        </a>
 
     </li>
     """
