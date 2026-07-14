@@ -457,16 +457,23 @@ for ticker, data in report_data["stocks"].items():
 headlines_html = ""
 
 for h in report_data["headlines"][:5]:
+
     headline = h.get("headline", "No headline")
     url = h.get("url", "#")
 
     headlines_html += f"""
-    <li style="margin-bottom:15px;">
+    <li style="margin-bottom:20px;">
 
-        {url}           target="_blank"
-           class="headline-link">
+        <div style="font-weight:bold;font-size:16px;">
             {headline}
-        </a>
+        </div>
+
+        <div style="margin-top:5px;">
+            {url}               target="_blank"
+               class="headline-link">
+               Read Article →
+            </a>
+        </div>
 
     </li>
     """
@@ -522,6 +529,24 @@ else:
     primary_mood = "NEUTRAL"
 
     sentiment_points = "<li>No clear sentiment detected.</li>"
+
+sources_html = ""
+
+used_urls = set()
+
+for h in report_data["headlines"]:
+    url = h.get("url")
+
+    if url and url not in used_urls:
+        used_urls.add(url)
+
+        sources_html += f"""
+        <li>
+            {url}="_blank">
+                {url}
+            </a>
+        </li>
+        """
 
 # -----------------------------
 # Full HTML
