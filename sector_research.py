@@ -469,9 +469,8 @@ for h in report_data["headlines"][:5]:
         </div>
 
         <div style="margin-top:3px;">
-            <a href="{url}"
-               target="_blank"
-               style="font-size:11px; color:#666; text-decoration:
+            {url}blank"
+               class="headline-link">
 
         <div style="margin-top:5px; color:#666;">
             {relevance}
@@ -612,8 +611,14 @@ summary {{
     font-weight: bold;
 }}
 
-a {{
+.headline-link {{
     color: #0a3d62;
+    font-size: 11px;
+    text-decoration: none;
+}}
+
+.headline-link:hover {{
+    text-decoration: underline;
 }}
 
 </style>
