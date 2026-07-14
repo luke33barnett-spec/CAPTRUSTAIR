@@ -458,7 +458,10 @@ headlines_html += f"""
 <li style="margin-bottom:20px;">
     <strong>{headline}</strong><br>
 
-    <a href="{url}" target="_blank" class="
+    <a href="{url}" target="_blank"  </a>
+
+</li>
+"""
 
 risks_html = ""
 
