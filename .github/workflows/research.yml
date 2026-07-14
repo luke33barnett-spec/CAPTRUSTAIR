@@ -28,4 +28,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sector-research-report
-          path: advisor_report.txt
+          path: advisor_report.html
