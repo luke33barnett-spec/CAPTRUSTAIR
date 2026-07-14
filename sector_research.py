@@ -297,7 +297,7 @@ This cell handles the interactive selection and triggers the new analysis pipeli
 import json
 
 # @title Sector Research Input
-user_input = "tech" # @param {type:"string"}
+user_input = "oil" # @param {type:"string"}
 
 # Map common shorthand/aliases to the formal sector keys
 SECTOR_ALIASES = {
