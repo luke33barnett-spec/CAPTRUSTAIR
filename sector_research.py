@@ -436,43 +436,239 @@ for a in top_sector_articles:
     except Exception as e:
         print(f"Error processing {a['title']}: {e}")
 
-report = f"# {selected_sector} Sector Research Report\n\n"
+from datetime import datetime
 
-report += "## 📈 Hottest Stocks / ETFs to Watch\n"
+timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+# -----------------------------
+# Build Sections
+# -----------------------------
+
+stocks_html = ""
+
 for ticker, data in report_data["stocks"].items():
-    report += (
-        f"- **{data['name']} ({ticker})**: "
-        f"{data['reason']}\n"
-    )
+    stocks_html += f"""
+    <div class="card">
+        <h3>{data['name']} ({ticker})</h3>
+        <p>{data['reason']}</p>
+    </div>
+    """
 
-report += "\n## 📰 Top Sector Headlines\n"
+headlines_html = ""
+
 for h in report_data["headlines"][:5]:
-    report += f"- **{h['headline']}**: {h['relevance']} [Link]({h['url']})\n"
+    headlines_html += f"""
+    <li>
+        <a href="{h.get('urlank">
+            {h['headline']}
+        </a>
+        <br>
+        <small>{h['relevance']}</small>
+    </li>
+    """
 
-report += "\n## ⚠️ Risks & 🚀 Opportunities\n"
-for r in report_data["risks"][:3]:
-    report += f"- **RISK**: {r['risk']} ({r['catalyst']})\n"
-for o in report_data["opps"][:3]:
-    report += f"- **OPP**: {o['opportunity']} ({o['catalyst']})\n"
+risks_html = ""
 
-report += "\n## 🧠 Customer Market Sentiment\n"
+for r in report_data["risks"][:5]:
+    risks_html += f"""
+    <li>
+        <strong>{r['risk']}</strong><br>
+        Catalyst: {r['catalyst']}
+    </li>
+    """
+
+opportunities_html = ""
+
+for o in report_data["opps"][:5]:
+    opportunities_html += f"""
+    <li>
+        <strong>{o['opportunity']}</strong><br>
+        Catalyst: {o['catalyst']}
+    </li>
+    """
+
+qa_html = ""
+
+for q in report_data["questions"]:
+    qa_html += f"""
+    <details>
+        <summary>{q['question']}</summary>
+        <p>{q['answer']}</p>
+    </details>
+    """
+
+# Sentiment
+
 if report_data["sentiment"]:
-    # Consolidate sentiments: Use the most frequent mood as the header
-    moods = [s['mood'].lower() for s in report_data["sentiment"]]
+
+    moods = [
+        s["mood"].upper()
+        for s in report_data["sentiment"]
+    ]
+
     primary_mood = max(set(moods), key=moods.count)
-    report += f"**Primary Sentiment: {primary_mood.upper()}**\n"
-    for sent in report_data["sentiment"][:4]:
-        report += f"- {sent['brief_summary']}\n"
+
+    sentiment_points = "".join([
+        f"<li>{s['brief_summary']}</li>"
+        for s in report_data["sentiment"][:5]
+    ])
+
 else:
-    report += "*Neutral or data currently unavailable.*\n"
 
-report += "\n## 💬 Advisor Q&A (Macro & Major Holdings)\n"
-for q in report_data["questions"][:12]:
-    report += f"- **Q**: {q['question']}\n  **A**: {q['answer']}\n\n"
+    primary_mood = "NEUTRAL"
 
-print(report)
+    sentiment_points = "<li>No clear sentiment detected.</li>"
 
-with open("advisor_report.txt", "w") as f:
-    f.write(report)
+# -----------------------------
+# Full HTML
+# -----------------------------
 
-print("✅ Report saved as advisor_report.txt")
+html_report = f"""
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<title>{selected_sector} Research Report</title>
+
+<style>
+
+body {{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 30px;
+}}
+
+.container {{
+    max-width: 1200px;
+    margin: auto;
+}}
+
+.header {{
+    background: #0a3d62;
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+}}
+
+.section {{
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,.1);
+}}
+
+.grid {{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 15px;
+}}
+
+.card {{
+    border-left: 4px solid #0a3d62;
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 8px;
+}}
+
+.risk {{
+    border-left: 5px solid #d63031;
+}}
+
+.opportunity {{
+    border-left: 5px solid #00b894;
+}}
+
+.sentiment {{
+    font-size: 22px;
+    font-weight: bold;
+    color: #0a3d62;
+}}
+
+details {{
+    margin-bottom: 10px;
+}}
+
+summary {{
+    cursor: pointer;
+    font-weight: bold;
+}}
+
+a {{
+    color: #0a3d62;
+}}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>{selected_sector} Sector Research Report</h1>
+    <p>Generated: {timestamp}</p>
+</div>
+
+<div class="section">
+    <h2>📈 Market Sentiment</h2>
+    <div class="sentiment">{primary_mood}</div>
+    <ul>
+        {sentiment_points}
+    </ul>
+</div>
+
+<div class="section">
+    <h2>🔥 Stocks & ETFs to Watch</h2>
+    <div class="grid">
+        {stocks_html}
+    </div>
+</div>
+
+<div class="section">
+    <h2>📰 Top Headlines</h2>
+    <ul>
+        {headlines_html}
+    </ul>
+</div>
+
+<div class="section risk">
+    <h2>⚠ Risks</h2>
+    <ul>
+        {risks_html}
+    </ul>
+</div>
+
+<div class="section opportunity">
+    <h2>🚀 Opportunities</h2>
+    <ul>
+        {opportunities_html}
+    </ul>
+</div>
+
+<div class="section">
+    <h2>💬 Advisor Q&A</h2>
+    {qa_html}
+</div>
+
+</div>
+
+</body>
+
+</html>
+"""
+
+with open(
+    "advisor_report.html",
+    "w",
+    encoding="utf-8"
+) as f:
+    f.write(html_report)
+
+print("✅ Report saved as advisor_report.html")
