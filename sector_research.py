@@ -459,14 +459,13 @@ headlines_html = ""
 for h in report_data["headlines"][:5]:
     headlines_html += f"""
     <li>
-        }" target="_blank">
+        {h.get('url', '#')} target="_blank">
             {h.get('headline', 'No headline')}
         </a>
         <br>
         <small>{h.get('relevance', '')}</small>
     </li>
     """
-``
 
 risks_html = ""
 
