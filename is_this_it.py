@@ -266,8 +266,8 @@ for a in top_articles:
 
 def basic_analysis(article):
     return json.dumps({
-        "portfolio_relevant_headlines": [],
-        "key_themes_impacting_portfolio": [],
+        "relevant_headlines": [],
+        "key_themes": [],
         "holding_specific_watchlist": {
             "high_impact": [],
             "medium_impact": []
@@ -301,8 +301,8 @@ print("✅ Done")
 import json
 
 final_report_data = {
-    "portfolio_relevant_headlines": [],
-    "key_themes_impacting_portfolio": [],
+    "relevant_headlines": [],
+    "key_themes": [],
     "holding_specific_watchlist": {
         "high_impact": [],
         "medium_impact": []
@@ -324,8 +324,8 @@ for r in results:
         analysis_json = json.loads(r['analysis'])
 
         # Aggregate headlines and extract sources
-        for headline_item in analysis_json.get("portfolio_relevant_headlines", []):
-            final_report_data["portfolio_relevant_headlines"].append({
+        for headline_item in analysis_json.get("relevant_headlines", []):
+            final_report_data["relevant_headlines"].append({
                 "headline": headline_item.get('headline'),
                 "relevance": headline_item.get('relevance', 'No specific relevance provided.')
             })
@@ -333,7 +333,7 @@ for r in results:
                 report_sources.append({"headline": headline_item['headline'], "url": headline_item['url']})
 
         # Aggregate key themes
-        final_report_data["key_themes_impacting_portfolio"].extend(analysis_json.get("key_themes_impacting_portfolio", []))
+        final_report_data["key_themes"].extend(analysis_json.get("key_themes", []))
 
         # Process holding-specific watchlist for consolidation
         for impact_type, items in analysis_json.get("holding_specific_watchlist", {}).items():
