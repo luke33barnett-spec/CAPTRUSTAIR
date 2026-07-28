@@ -393,19 +393,19 @@ for ticker, data in consolidated_holdings.items():
         final_report_data["holding_specific_watchlist"]["medium_impact"].append(entry)
 
 # --- Format the final report ---
-report_output = "📢 **Advisor Intelligence Report**\n\n"
+report_output = "📢 **Research Intelligence Report**\n\n"
 
 # PORTFOLIO-RELEVANT HEADLINES
-if final_report_data["portfolio_relevant_headlines"]:
-    report_output += "---\n🔹 **PORTFOLIO-RELEVANT HEADLINES**\n"
-    for item in final_report_data["portfolio_relevant_headlines"][:10]: # Limit to top 10
+if final_report_data["relevant_headlines"]:
+    report_output += "---\n🔹 **RELEVANT HEADLINES**\n"
+    for item in final_report_data["relevant_headlines"][:10]: # Limit to top 10
         report_output += f"- **{item['headline']}**: {item.get('relevance', 'No specific relevance provided.')}\n"
     report_output += "\n"
 
 # KEY THEMES IMPACTING THE PORTFOLIO
-if final_report_data["key_themes_impacting_portfolio"]:
-    report_output += "---\n🔹 **KEY THEMES IMPACTING THE PORTFOLIO**\n"
-    for item in final_report_data["key_themes_impacting_portfolio"]:
+if final_report_data["key_themes"]:
+    report_output += "---\n🔹 **KEY THEMES**\n"
+    for item in final_report_data["key_themes"]:
         report_output += f"- **{item['theme']}**: {item['impact']}\n"
     report_output += "\n"
 
