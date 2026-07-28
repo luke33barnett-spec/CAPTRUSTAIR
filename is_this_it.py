@@ -165,10 +165,10 @@ If a section has no relevant information, provide an empty list for its value.
 
 ```json
 {{
-  "portfolio_relevant_headlines": [
+  "relevant_headlines": [
     {{"headline": "Headline text", "relevance": "Concise explanation of relevance", "url": "Link to article"}}
   ],
-  "key_themes_impacting_portfolio": [
+  "key_themes": [
     {{"theme": "Theme", "impact": "Impact on portfolio/holdings"}}
   ],
   "holding_specific_watchlist": {{
